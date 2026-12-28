@@ -45,6 +45,48 @@ python build_dashboard.py
 
 The first run downloads the public UCI benchmark and verifies its known SHA-256 digest before loading just the selected fields. To use an existing copy of the archive, pass `--archive /path/to/adult.zip`. Generated raw data stays local. The dashboard can be opened from `demo/index.html` in a browser without any API or backend. All reported numbers derive from `results/audit.json`.
 
+## Does overlap in the official split affect the forest?
+
+Of 16,281 test rows, 26 match a training row on all 14 original predictors, excluding the income label. This comparison treats the source's missing-value markers as literal values. Matching attributes cannot establish whether two rows describe one person. The dashboard keeps the official split for comparability.
+
+As a sensitivity check, the same fixed forest was trained on all training rows and scored again after excluding those matches from evaluation. The small changes below apply to this benchmark and model only.
+
+| Evaluation | Rows | Accuracy | Balanced accuracy | F1 | ROC AUC |
+|---|---:|---:|---:|---:|---:|
+| Official test | 16,281 | 83.3487% | 70.3499% | 0.56464 | 0.85854 |
+| Unmatched test rows | 16,255 | 83.3467% | 70.3555% | 0.56472 | 0.85839 |
+
+<details>
+<summary>Reproduce the overlap check after running the audit with the default archive path</summary>
+
+Run this Python snippet from the repository root.
+
+```python
+from pathlib import Path
+from zipfile import ZipFile
+
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+
+from audit import FEATURES, SEED, load_archive, metrics
+
+archive = Path("data/adult.zip")
+train, test = load_archive(archive)  # checks the source archive
+with ZipFile(archive) as z:
+    def keys(name):
+        df = pd.read_csv(z.open(name), header=None, comment="|", skipinitialspace=True)
+        return pd.MultiIndex.from_frame(df.iloc[:, :14])  # exclude income
+
+    keep = ~keys("adult.test").isin(keys("adult.data"))
+
+model = RandomForestClassifier(n_estimators=100, max_depth=6, random_state=SEED, n_jobs=1)
+model.fit(train[FEATURES], train.Income)
+p = model.predict_proba(test.loc[keep, FEATURES])[:, 1]
+print(int(keep.sum()), metrics(test.Income[keep], p))
+```
+
+</details>
+
 ## Design and limitations
 
 - No hyperparameter search or selection on the test partition. Model settings are inherited from the original lab; the no-sex forest is an added comparison. The fixed threshold is 0.50 for all models.
