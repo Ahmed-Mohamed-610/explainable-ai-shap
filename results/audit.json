@@ -1,0 +1,205 @@
+{
+  "title": "Explainable AI | Responsibility Audit",
+  "method": "Official UCI Adult training/test partitions; fixed model settings; threshold 0.50. Educational benchmark only.",
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+    "train": 32561,
+    "test": 16281,
+    "shap_sample": 800
+  },
+  "versions": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "shap": "0.50.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "models": {
+    "Majority baseline": {
+      "metrics": {
+        "accuracy": 0.7637737239727289,
+        "balanced_accuracy": 0.5,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "brier": 0.1804444290101221
+      },
+      "groups": {
+        "Female": {
+          "n": 5421,
+          "observed_rate": 0.10883600811658366,
+          "prediction_rate": 0.0,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.8911639918834163,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "brier": 0.1144077491764409
+        },
+        "Male": {
+          "n": 10860,
+          "observed_rate": 0.2998158379373849,
+          "prediction_rate": 0.0,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "accuracy": 0.7001841620626151,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "brier": 0.21340804239671377
+        },
+        "gap": {
+          "observed_rate": 0.19097982982080125,
+          "prediction_rate": 0.0,
+          "tpr": 0.0,
+          "fpr": 0.0
+        }
+      }
+    },
+    "Shallow tree": {
+      "metrics": {
+        "accuracy": 0.8043731957496468,
+        "balanced_accuracy": 0.715060247765761,
+        "f1": 0.5686035486929433,
+        "roc_auc": 0.7891684601843262,
+        "brier": 0.13236779230021886
+      },
+      "groups": {
+        "Female": {
+          "n": 5421,
+          "observed_rate": 0.10883600811658366,
+          "prediction_rate": 0.1708171923999262,
+          "tpr": 0.6016949152542372,
+          "fpr": 0.11819499068515835,
+          "accuracy": 0.8513189448441247,
+          "balanced_accuracy": 0.7417499622845394,
+          "f1": 0.4683377308707124,
+          "roc_auc": 0.8081477674201573,
+          "brier": 0.08574076310204154
+        },
+        "Male": {
+          "n": 10860,
+          "observed_rate": 0.2998158379373849,
+          "prediction_rate": 0.24042357274401474,
+          "tpr": 0.5356265356265356,
+          "fpr": 0.1140189374013677,
+          "accuracy": 0.780939226519337,
+          "balanced_accuracy": 0.710803799112584,
+          "f1": 0.5945116754729844,
+          "roc_auc": 0.7839423547932227,
+          "brier": 0.15564266571488913
+        },
+        "gap": {
+          "observed_rate": 0.19097982982080125,
+          "prediction_rate": 0.06960638034408853,
+          "tpr": -0.06606837962770162,
+          "fpr": -0.004176053283790643
+        }
+      }
+    },
+    "Forest": {
+      "metrics": {
+        "accuracy": 0.8334868865548799,
+        "balanced_accuracy": 0.7034988806066115,
+        "f1": 0.5646378673518548,
+        "roc_auc": 0.8585378758938054,
+        "brier": 0.11893724831238349
+      },
+      "groups": {
+        "Female": {
+          "n": 5421,
+          "observed_rate": 0.10883600811658366,
+          "prediction_rate": 0.023980815347721823,
+          "tpr": 0.2135593220338983,
+          "fpr": 0.0008279859242392879,
+          "accuracy": 0.9136690647482014,
+          "balanced_accuracy": 0.6063656680548295,
+          "f1": 0.35,
+          "roc_auc": 0.8510283164169259,
+          "brier": 0.07047127204080395
+        },
+        "Male": {
+          "n": 10860,
+          "observed_rate": 0.2998158379373849,
+          "prediction_rate": 0.2072744014732965,
+          "tpr": 0.5012285012285013,
+          "fpr": 0.08140452393477117,
+          "accuracy": 0.7934622467771639,
+          "balanced_accuracy": 0.709911988646865,
+          "f1": 0.5927001997457781,
+          "roc_auc": 0.8365935845223063,
+          "brier": 0.14313007127446753
+        },
+        "gap": {
+          "observed_rate": 0.19097982982080125,
+          "prediction_rate": 0.1832935861255747,
+          "tpr": 0.287669179194603,
+          "fpr": 0.08057653801053188
+        }
+      }
+    },
+    "Forest without sex": {
+      "metrics": {
+        "accuracy": 0.8257478041889319,
+        "balanced_accuracy": 0.6758039151481621,
+        "f1": 0.5149598221918277,
+        "roc_auc": 0.8443070581689371,
+        "brier": 0.12307594076568443
+      },
+      "groups": {
+        "Female": {
+          "n": 5421,
+          "observed_rate": 0.10883600811658366,
+          "prediction_rate": 0.06733075078398819,
+          "tpr": 0.36610169491525424,
+          "fpr": 0.030842475677913476,
+          "accuracy": 0.9035233351780114,
+          "balanced_accuracy": 0.6676296096186705,
+          "f1": 0.4523560209424084,
+          "roc_auc": 0.8426025071133113,
+          "brier": 0.07986171920480467
+        },
+        "Male": {
+          "n": 10860,
+          "observed_rate": 0.2998158379373849,
+          "prediction_rate": 0.15082872928176796,
+          "tpr": 0.3961916461916462,
+          "fpr": 0.04576538663861126,
+          "accuracy": 0.7869244935543278,
+          "balanced_accuracy": 0.6752131297765175,
+          "f1": 0.5271761340416837,
+          "roc_auc": 0.837422568394754,
+          "brier": 0.14464723865532797
+        },
+        "gap": {
+          "observed_rate": 0.19097982982080125,
+          "prediction_rate": 0.08349797849777978,
+          "tpr": 0.03008995127639197,
+          "fpr": 0.014922910960697783
+        }
+      }
+    }
+  },
+  "shap": {
+    "Forest": {
+      "mean_abs": {
+        "Education level": 0.08759326594935296,
+        "Age": 0.07902294234608596,
+        "Capital gain": 0.05579651211645684,
+        "Recorded sex": 0.05190536994289377,
+        "Weekly hours": 0.037516002440147536
+      },
+      "max_additivity_error": 2.9976021664879227e-15
+    },
+    "Forest without sex": {
+      "mean_abs": {
+        "Education level": 0.0894208155683803,
+        "Age": 0.08464163199088194,
+        "Capital gain": 0.05769449098505409,
+        "Weekly hours": 0.051234309129957224
+      },
+      "max_additivity_error": 1.7763568394002505e-15
+    }
+  }
+}
