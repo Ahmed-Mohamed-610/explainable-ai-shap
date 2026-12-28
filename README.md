@@ -1,5 +1,7 @@
 # Explainable AI · Responsibility Audit
 
+[![Automated verification](https://github.com/Ahmed-Mohamed-610/explainable-ai-shap/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Ahmed-Mohamed-610/explainable-ai-shap/actions/workflows/tests.yml) · [Open live demo](https://ahmed-mohamed-610.github.io/explainable-ai-shap/)
+
 An educational, reproducible analysis by **Ahmed Khater** that extends an AI Platforms coursework lab on tree interpretation and SHAP into a model-comparison and responsible-AI audit.
 
 [Open the audit dashboard source](demo/index.html) · [Aggregate results](results/audit.json) · [Notebook](audit_notebook.ipynb)
